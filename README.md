@@ -22,4 +22,4 @@ Aplikasi berbasis Flutter Web yang dibuat untuk mengintegrasikan data Pokémon d
 * **Deployment:** Vercel
 
 ## Link Web Aplikasi
-* [Buka Aplikasi Pokedex di Sini]()
+* [Buka Aplikasi Pokedex di Sini](https://pokemon-app-cyan-delta.vercel.app/)
