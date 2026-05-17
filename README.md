@@ -1,17 +1,25 @@
-# pokemon_app
+# Silph Co. Pokedex - Aplikasi Pengenal Pokémon
 
-A new Flutter project.
+Aplikasi berbasis Flutter Web yang dibuat untuk mengintegrasikan data Pokémon dari Silph Co. agar lebih terstruktur, mudah dicari, dan informatif bagi user. Proyek ini diselesaikan sebagai bagian dari tugas Uji Kompetensi (Ujikom) 2026.
 
-## Getting Started
+## Identitas Pengembang
+* **Nama:** Wildan Ahmad
+* **Kelas:** 9 Grade
+* **Project:** Uji Kompetensi (Ujikom) 2026
 
-This project is a starting point for a Flutter application.
+## Masalah & Solusi (Study Case)
+* **Masalah:** Data awal Pokémon masih berupa kumpulan file terpisah (gambar, nama, tipe, deskripsi), bikin user kesusahan nyari Pokémon dan informasinya acak-acakan.
+* **Solusi Aplikasi:** Semua data digabung ke satu sistem terstruktur. Ditambahkan fitur *Search Bar* buat filter instan dan halaman detail dengan visual *Progress Bar* untuk statistik dasar Pokémon.
 
-A few resources to get you started if this is your first Flutter project:
+## Fitur Utama
+* **Pencarian Real-time:** Filter data Pokémon langsung berdasarkan nama atau elemen tipe.
+* **Data Ringkas & Taktis:** Menampilkan Info Deskripsi, Base Stats, Role di tim, Weakness, sampai rekomendasi Partner yang cocok.
+* **Responsive Layout:** Tampilan Grid View yang rapi dan nyaman dilihat di browser Chrome maupun layar HP.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech Stack
+* **Framework:** Flutter (Web)
+* **Language:** Dart
+* **Deployment:** Vercel
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Link Web Aplikasi
+* [Buka Aplikasi Pokedex di Sini]()
