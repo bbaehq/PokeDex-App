@@ -2,21 +2,16 @@ import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const PokemonApp());
+  runApp(const MyApp());
 }
 
-class PokemonApp extends StatelessWidget {
-  const PokemonApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Silph Co. Pokemon App',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        primaryColor: Colors.amber,
-        scaffoldBackgroundColor: const Color(0xff121212),
-      ),
       home: const HomeScreen(),
     );
   }

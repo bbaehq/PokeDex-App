@@ -1,147 +1,158 @@
 import 'package:flutter/material.dart';
 import '../models/pokemon_model.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailPage extends StatelessWidget {
   final Pokemon pokemon;
-  const DetailScreen({super.key, required this.pokemon});
+
+  const DetailPage({
+    super.key,
+    required this.pokemon,
+  });
+
+  Widget buildStat(String title, int value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          Text(
+            "$title : $value",
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 5),
+
+          LinearProgressIndicator(
+            value: value / 150,
+            minHeight: 10,
+            borderRadius: BorderRadius.circular(10),
+            backgroundColor: Colors.grey[300],
+            color: Colors.redAccent,
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xff121212),
+      backgroundColor: const Color(0xfff5f5f5),
+
       appBar: AppBar(
+        backgroundColor: Colors.redAccent,
         title: Text(pokemon.name),
-        backgroundColor: pokemon.getTypeColor().withOpacity(0.5),
-        elevation: 0,
       ),
+
       body: SingleChildScrollView(
         child: Column(
           children: [
+
+            const SizedBox(height: 20),
+
             Container(
-              width: double.infinity,
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [pokemon.getTypeColor().withOpacity(0.5), const Color(0xff121212)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-                borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(40), bottomRight: Radius.circular(40)),
+                borderRadius: BorderRadius.circular(30),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
               ),
-              child: Center(
-                child: Hero(
-                  tag: 'pokemon-pic-${pokemon.id}',
-                  child: Image.network(pokemon.imageUrl, height: 200),
+
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+
+                child: Image.asset(
+                  pokemon.image,
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
+
+            const SizedBox(height: 25),
+
+            Text(
+              pokemon.name,
+              style: const TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 8,
+              ),
+
+              decoration: BoxDecoration(
+                color: Colors.redAccent,
+                borderRadius: BorderRadius.circular(20),
+              ),
+
+              child: Text(
+                pokemon.type,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
             Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+
+              child: Text(
+                pokemon.description,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 18,
+                  height: 1.5,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.all(20),
+
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildSectionTitle("🧠 Deskripsi"),
-                  _buildContentCard(Text(pokemon.description, style: const TextStyle(color: Colors.white, height: 1.4))),
-                  
-                  _buildSectionTitle("📊 Base Stats"),
-                  _buildContentCard(Column(
-                    children: pokemon.stats.entries.map((entry) {
-                      double percentage = (entry.value is int ? entry.value : 50) / 160; 
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: Row(
-                          children: [
-                            SizedBox(width: 80, child: Text(entry.key, style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold))),
-                            Text(entry.value.toString(), style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: LinearProgressIndicator(
-                                value: percentage > 1.0 ? 1.0 : percentage,
-                                backgroundColor: Colors.grey.shade800,
-                                color: pokemon.getTypeColor(),
-                                minHeight: 8,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                            )
-                          ],
-                        ),
-                      );
-                    }).toList(),
-                  )),
 
-                  _buildSectionTitle("⚔️ Role"),
-                  _buildContentCard(Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: pokemon.role.map((r) => Text("• $r", style: const TextStyle(color: Colors.white, height: 1.4))).toList(),
-                  )),
+                  buildStat("HP", pokemon.hp),
+                  buildStat("Attack", pokemon.attack),
+                  buildStat("Defense", pokemon.defense),
+                  buildStat("Speed", pokemon.speed),
 
-                  _buildSectionTitle("⚙️ Info Teknis"),
-                  _buildContentCard(Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildInlineInfo("Ability:", pokemon.ability),
-                      _buildInlineInfo("Evolusi:", pokemon.evolution),
-                      const SizedBox(height: 8),
-                      const Text("Kelemahan:", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: pokemon.weakness.map((w) => Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(color: Colors.red.shade900.withOpacity(0.6), borderRadius: BorderRadius.circular(10)),
-                          child: Text(w, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
-                        )).toList(),
-                      )
-                    ],
-                  )),
-
-                  _buildSectionTitle("🤝 Partner Cocok"),
-                  _buildContentCard(Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: pokemon.partners.map((p) => Chip(
-                      backgroundColor: const Color(0xff2a2a2a),
-                      avatar: const Icon(Icons.bolt, color: Colors.amber, size: 18),
-                      label: Text(p, style: const TextStyle(color: Colors.white)),
-                    )).toList(),
-                  )),
                 ],
               ),
-            )
+            ),
+
+            const SizedBox(height: 30),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8, left: 4),
-      child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.amber)),
-    );
-  }
-
-  Widget _buildContentCard(Widget child) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xff1e1e1e),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade800),
-      ),
-      child: child,
-    );
-  }
-
-  Widget _buildInlineInfo(String label, String val) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        children: [
-          Text("$label ", style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
-          Text(val, style: const TextStyle(color: Colors.white)),
-        ],
       ),
     );
   }
