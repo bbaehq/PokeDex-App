@@ -1,22 +1,39 @@
 class Pokemon {
   final String name;
-  final String image;
-  final String type;
-  final String description;
-
+  final List<String> types;
   final int hp;
-  final int attack;
-  final int defense;
+  final int atk;
+  final int def;
+  final int spAtk;
+  final int spDef;
   final int speed;
+  final String ability;
+  final List<String> weaknesses;
+  final String description;
+  final String role;
+  final String imagePath;
+  final double weight; // kg
+  final double height; // m
+  final List<String> partners;
+  final List<Map<String, String>> evolutionChain; // TAMBAHAN BARU
 
   Pokemon({
     required this.name,
-    required this.image,
-    required this.type,
-    required this.description,
+    required this.types,
     required this.hp,
-    required this.attack,
-    required this.defense,
+    required this.atk,
+    required this.def,
+    required this.spAtk,
+    required this.spDef,
     required this.speed,
+    required this.ability,
+    required this.weaknesses,
+    required this.description,
+    required this.role,
+    required this.imagePath,
+    required this.weight,
+    required this.height,
+    required this.partners,
+    required this.evolutionChain, // TAMBAHAN BARU
   });
 }
